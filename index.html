@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090a0f">
+<title>OFF CAMPUS | Streaming</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark}
+body{margin:0;background:#090a0f;color:#f5f3f0;font-family:Arial,Helvetica,sans-serif}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;background:#101119;border-bottom:1px solid #252631}
+.logo{font-size:24px;font-weight:900;letter-spacing:3px}.logo span{color:#c39b72}
+main{max-width:1250px;margin:auto;padding:35px 5%}
+.hero{min-height:290px;padding:42px 32px;border-radius:16px;background:linear-gradient(90deg,rgba(10,11,17,.96),rgba(30,26,34,.78)),radial-gradient(circle at 75% 30%,#715344,#171923 65%);display:flex;flex-direction:column;justify-content:center}
+.eyebrow{color:#c39b72;letter-spacing:3px;font-size:12px;font-weight:bold}
+.hero h1{font-size:clamp(38px,7vw,62px);letter-spacing:3px;margin:12px 0}
+.hero p{color:#c2c0c3;max-width:560px;line-height:1.65}
+button{background:#c39b72;color:#17120e;border:0;padding:13px 22px;border-radius:6px;font-weight:800;cursor:pointer}
+h2{font-size:22px;margin:38px 0 17px}
+.seasons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.season{background:#171923;padding:21px;border-radius:10px;border:1px solid #292b36;cursor:pointer;transition:.2s}
+.season:hover,.season.active{border-color:#c39b72;transform:translateY(-2px)}
+.season h3{margin:0 0 9px}.season small{color:#aaa}
+.player{margin-top:34px;background:#151721;padding:20px;border-radius:12px}
+.player p{color:#aaa}
+iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000}
+.note{font-size:13px;color:#999;line-height:1.5}
+footer{text-align:center;color:#777;padding:32px 15px}
+@media(max-width:700px){.seasons{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:22px 5%}.hero{padding:30px 22px}}
+@media(max-width:380px){.seasons{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="logo">OFF <span>CAMPUS</span></div><div>MON ESPACE</div></header>
+<main>
+<section class="hero">
+ <div class="eyebrow">SÉRIE · COLLECTION</div>
+ <h1>OFF CAMPUS</h1>
+ <p>Retrouvez votre collection, choisissez une saison et reprenez votre visionnage.</p>
+ <button onclick="document.getElementById('player').scrollIntoView({behavior:'smooth'})">▶ REGARDER</button>
+</section>
+<h2>Les saisons</h2>
+<div class="seasons" id="seasons"></div>
+<section class="player" id="player">
+ <h2 id="playerTitle">Saison 1</h2>
+ <p id="playerDescription">Lecture de la vidéo disponible.</p>
+ <iframe id="drivePlayer"
+  src="https://drive.google.com/file/d/1GPNIAOWEN5hUHORQLXKFEq24_PHSQBpR/preview"
+  allow="autoplay; fullscreen" allowfullscreen
+  title="Lecteur Google Drive"></iframe>
+ <p class="note">Si la vidéo ne se lance pas, vérifiez que le fichier Google Drive est partagé avec les personnes autorisées à le regarder.</p>
+</section>
+</main>
+<footer>OFF CAMPUS · COLLECTION PERSONNELLE</footer>
+<script>
+const driveIds = {
+  1: "1GPNIAOWEN5hUHORQLXKFEq24_PHSQBpR",
+  2: "1RPEJc51arPHOSi6SjTQ94Rn3DUH6E3yK"
+  // Ajoutez les identifiants Drive des saisons 3 à 8 ici.
+};
+const seasons = document.getElementById("seasons");
+function selectSeason(i, card){
+  document.querySelectorAll(".season").forEach(el=>el.classList.remove("active"));
+  card.classList.add("active");
+  document.getElementById("playerTitle").textContent="Saison "+i;
+  document.getElementById("playerDescription").textContent="Lecture de la saison "+i;
+  document.getElementById("drivePlayer").src=`https://drive.google.com/file/d/${driveIds[i]}/preview`;
+  document.getElementById("player").scrollIntoView({behavior:"smooth"});
+}
+for(let i=1;i<=8;i++){
+  const available=Boolean(driveIds[i]);
+  const card=document.createElement("div");
+  card.className="season"+(i===1?" active":"");
+  card.innerHTML=`<h3>Saison ${i}</h3><small>${available?"▶ Disponible":"Bientôt disponible"}</small>`;
+  card.addEventListener("click",()=>{
+    if(!available){alert("La saison "+i+" n'a pas encore été ajoutée.");return;}
+    selectSeason(i,card);
+  });
+  seasons.appendChild(card);
+}
+</script>
+</body>
+</html>
