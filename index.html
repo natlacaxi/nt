@@ -124,11 +124,26 @@
         <div class="episode-top"><span class="episode-number">ÉPISODE 03</span><span class="play-icon">▶</span></div>
         <div class="episode-title">Épisode 3</div><div class="episode-state">Disponible · Lire</div>
       </button>
-      <button class="episode" disabled><div class="episode-top"><span class="episode-number">ÉPISODE 04</span><span class="play-icon">⌑</span></div><div class="episode-title">Épisode 4</div><div class="episode-state">Lien à ajouter</div></button>
-      <button class="episode" disabled><div class="episode-top"><span class="episode-number">ÉPISODE 05</span><span class="play-icon">⌑</span></div><div class="episode-title">Épisode 5</div><div class="episode-state">Lien à ajouter</div></button>
-      <button class="episode" disabled><div class="episode-top"><span class="episode-number">ÉPISODE 06</span><span class="play-icon">⌑</span></div><div class="episode-title">Épisode 6</div><div class="episode-state">Lien à ajouter</div></button>
-      <button class="episode" disabled><div class="episode-top"><span class="episode-number">ÉPISODE 07</span><span class="play-icon">⌑</span></div><div class="episode-title">Épisode 7</div><div class="episode-state">Lien à ajouter</div></button>
-      <button class="episode" disabled><div class="episode-top"><span class="episode-number">ÉPISODE 08</span><span class="play-icon">⌑</span></div><div class="episode-title">Épisode 8</div><div class="episode-state">Lien à ajouter</div></button>
+      <button class="episode" data-episode="4" data-id="1JSwOzDXV1F6bkG3Lcl3K8N19OwyS0CmV">
+        <div class="episode-top"><span class="episode-number">ÉPISODE 04</span><span class="play-icon">▶</span></div>
+        <div class="episode-title">Épisode 4</div><div class="episode-state">Disponible · Lire</div>
+      </button>
+      <button class="episode" data-episode="5" data-id="1nMMtfKI-JadVo3rHfiUNENwI3LHLfij9">
+        <div class="episode-top"><span class="episode-number">ÉPISODE 05</span><span class="play-icon">▶</span></div>
+        <div class="episode-title">Épisode 5</div><div class="episode-state">Disponible · Lire</div>
+      </button>
+      <button class="episode" data-episode="6" data-id="1G_aOjk-5iwS5ufgbktD0NCwIBZfFhiij">
+        <div class="episode-top"><span class="episode-number">ÉPISODE 06</span><span class="play-icon">▶</span></div>
+        <div class="episode-title">Épisode 6</div><div class="episode-state">Disponible · Lire</div>
+      </button>
+      <button class="episode" data-episode="7" data-id="1JnD65AMsjlNbXGoxCMsfn918zYjhj7Gc">
+        <div class="episode-top"><span class="episode-number">ÉPISODE 07</span><span class="play-icon">▶</span></div>
+        <div class="episode-title">Épisode 7</div><div class="episode-state">Disponible · Lire</div>
+      </button>
+      <button class="episode" data-episode="8" data-id="18NJfZONHNikORQAhfYgcOBybIlP_du0N">
+        <div class="episode-top"><span class="episode-number">ÉPISODE 08</span><span class="play-icon">▶</span></div>
+        <div class="episode-title">Épisode 8</div><div class="episode-state">Disponible · Lire</div>
+      </button>
     </section>
 
     <footer>OFF CAMPUS · Interface personnelle de lecture. Les vidéos sont hébergées sur Google Drive ; leur disponibilité dépend des paramètres de partage des fichiers.</footer>
@@ -140,20 +155,22 @@
     const title = document.getElementById('current-title');
     const toast = document.getElementById('toast');
     let toastTimer;
-    document.querySelectorAll('.episode:not(:disabled)').forEach(button => {
-      button.addEventListener('click', () => {
-        const episode = button.dataset.episode;
-        const id = button.dataset.id;
-        player.src = `https://drive.google.com/file/d/${id}/preview`;
-        title.textContent = `Épisode ${episode}`;
-        document.querySelectorAll('.episode').forEach(item => item.classList.remove('active'));
-        button.classList.add('active');
-        toast.textContent = `Épisode ${episode} sélectionné`;
-        toast.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
-        document.querySelector('.player-card').scrollIntoView({behavior:'smooth', block:'start'});
-      });
+
+    document.getElementById('episodes').addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-id][data-episode]');
+      if (!button) return;
+
+      const episode = button.dataset.episode;
+      const id = button.dataset.id;
+      player.src = `https://drive.google.com/file/d/${id}/preview`;
+      title.textContent = `Épisode ${episode}`;
+      document.querySelectorAll('.episode').forEach(item => item.classList.remove('active'));
+      button.classList.add('active');
+      toast.textContent = `Épisode ${episode} sélectionné`;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+      document.querySelector('.player-card').scrollIntoView({behavior:'smooth', block:'start'});
     });
   </script>
 </body>
