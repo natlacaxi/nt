@@ -1,84 +1,160 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090a0f">
-<title>OFF CAMPUS | Streaming</title>
-<style>
-*{box-sizing:border-box}
-:root{color-scheme:dark}
-body{margin:0;background:#090a0f;color:#f5f3f0;font-family:Arial,Helvetica,sans-serif}
-header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;background:#101119;border-bottom:1px solid #252631}
-.logo{font-size:24px;font-weight:900;letter-spacing:3px}.logo span{color:#c39b72}
-main{max-width:1250px;margin:auto;padding:35px 5%}
-.hero{min-height:290px;padding:42px 32px;border-radius:16px;background:linear-gradient(90deg,rgba(10,11,17,.96),rgba(30,26,34,.78)),radial-gradient(circle at 75% 30%,#715344,#171923 65%);display:flex;flex-direction:column;justify-content:center}
-.eyebrow{color:#c39b72;letter-spacing:3px;font-size:12px;font-weight:bold}
-.hero h1{font-size:clamp(38px,7vw,62px);letter-spacing:3px;margin:12px 0}
-.hero p{color:#c2c0c3;max-width:560px;line-height:1.65}
-button{background:#c39b72;color:#17120e;border:0;padding:13px 22px;border-radius:6px;font-weight:800;cursor:pointer}
-h2{font-size:22px;margin:38px 0 17px}
-.seasons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.season{background:#171923;padding:21px;border-radius:10px;border:1px solid #292b36;cursor:pointer;transition:.2s}
-.season:hover,.season.active{border-color:#c39b72;transform:translateY(-2px)}
-.season h3{margin:0 0 9px}.season small{color:#aaa}
-.player{margin-top:34px;background:#151721;padding:20px;border-radius:12px}
-.player p{color:#aaa}
-iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#000}
-.note{font-size:13px;color:#999;line-height:1.5}
-footer{text-align:center;color:#777;padding:32px 15px}
-@media(max-width:700px){.seasons{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:22px 5%}.hero{padding:30px 22px}}
-@media(max-width:380px){.seasons{grid-template-columns:1fr}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101014">
+  <title>OFF CAMPUS — Épisodes</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiNmM2I4NGYiLz48cGF0aCBkPSJNMjYgMTdsMjAgMTUtMjAgMTV6IiBmaWxsPSIjMTIxMjE2Ii8+PC9zdmc+">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101014;
+      --panel: #19191f;
+      --panel2: #202027;
+      --muted: #a4a1aa;
+      --text: #f7f4f2;
+      --accent: #f3b84f;
+      --line: rgba(255,255,255,.09);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text);
+      background: radial-gradient(ellipse at 75% -10%, rgba(243,184,79,.16), transparent 34%), var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    button { font: inherit; }
+    .topbar {
+      height: 72px; display:flex; align-items:center; justify-content:space-between;
+      padding: 0 clamp(20px, 5vw, 76px); border-bottom:1px solid var(--line);
+      background:rgba(16,16,20,.78); backdrop-filter:blur(16px);
+      position:sticky; top:0; z-index:5;
+    }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:900; letter-spacing:.16em; font-size:15px; }
+    .brand-mark { width:31px;height:31px;border-radius:9px;background:var(--accent);display:grid;place-items:center;color:#15151a;font-size:19px; }
+    .top-note { color:var(--muted); font-size:12px; letter-spacing:.12em; text-transform:uppercase; }
+    main { width:min(1120px, calc(100% - 40px)); margin:0 auto; padding:48px 0 70px; }
+    .hero { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:30px; }
+    .eyebrow { color:var(--accent); text-transform:uppercase; letter-spacing:.2em; font-size:11px; font-weight:800; }
+    h1 { font-size:clamp(38px, 7vw, 70px); line-height:.98; letter-spacing:-.055em; margin:12px 0 14px; }
+    .subtitle { color:#b9b5bd; max-width:540px; line-height:1.6; margin:0; font-size:15px; }
+    .season-tag { flex:none; border:1px solid rgba(243,184,79,.35); color:var(--accent); padding:10px 14px; border-radius:999px; font-size:12px; font-weight:800; letter-spacing:.08em; }
+    .player-card { background:var(--panel); border:1px solid var(--line); border-radius:20px; overflow:hidden; box-shadow:0 24px 70px rgba(0,0,0,.28); }
+    .player-head { padding:18px 22px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .now-playing { min-width:0; }
+    .now-playing small { color:var(--muted); text-transform:uppercase; letter-spacing:.13em; font-size:10px; font-weight:800; }
+    .now-playing h2 { font-size:17px; margin:5px 0 0; }
+    .status { color:#a7d6a5; font-size:11px; white-space:nowrap; }
+    .video-wrap { position:relative; width:100%; aspect-ratio:16/9; background:#08080b; }
+    .video-wrap iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    .player-help { color:var(--muted); font-size:12px; padding:12px 20px 16px; border-top:1px solid var(--line); }
+    .section-head { display:flex; justify-content:space-between; align-items:center; margin:42px 0 17px; gap:15px; }
+    .section-head h3 { margin:0; font-size:20px; letter-spacing:-.02em; }
+    .count { color:var(--muted); font-size:12px; }
+    .episodes { display:grid; grid-template-columns:repeat(4,1fr); gap:13px; }
+    .episode {
+      position:relative; text-align:left; color:var(--text); cursor:pointer; padding:0;
+      background:linear-gradient(145deg,#24242c,#19191f); border:1px solid var(--line);
+      border-radius:15px; overflow:hidden; min-height:144px; transition:.2s ease;
+    }
+    .episode:hover:not(:disabled), .episode.active { transform:translateY(-3px); border-color:rgba(243,184,79,.65); background:linear-gradient(145deg,#302a20,#1b1a1f); }
+    .episode:disabled { cursor:not-allowed; opacity:.52; }
+    .episode-top { display:flex; align-items:center; justify-content:space-between; padding:15px 15px 8px; }
+    .episode-number { font-size:11px; font-weight:900; color:var(--accent); letter-spacing:.12em; }
+    .play-icon { width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);font-size:11px;padding-left:2px; }
+    .episode.active .play-icon { background:var(--accent); color:#17171b; }
+    .episode-title { padding:5px 15px 0; font-size:14px; font-weight:750; }
+    .episode-state { padding:7px 15px 14px; font-size:11px; color:var(--muted); }
+    .episode.active .episode-state { color:var(--accent); }
+    footer { border-top:1px solid var(--line); margin-top:42px; padding-top:20px; color:#77747d; font-size:11px; line-height:1.6; }
+    .toast { position:fixed; bottom:22px; left:50%; transform:translate(-50%,20px); opacity:0; pointer-events:none; background:#292830; border:1px solid var(--line); color:white; padding:12px 17px; border-radius:12px; font-size:13px; transition:.25s; z-index:10; }
+    .toast.show { opacity:1; transform:translate(-50%,0); }
+    @media(max-width:800px) { .episodes{grid-template-columns:repeat(2,1fr)} .hero{align-items:flex-start;flex-direction:column} .season-tag{align-self:flex-start} }
+    @media(max-width:420px) { main{width:calc(100% - 28px);padding-top:34px} .episodes{gap:9px} .episode{min-height:135px} .player-head{padding:15px} }
+  </style>
 </head>
 <body>
-<header><div class="logo">OFF <span>CAMPUS</span></div><div>MON ESPACE</div></header>
-<main>
-<section class="hero">
- <div class="eyebrow">SÉRIE · COLLECTION</div>
- <h1>OFF CAMPUS</h1>
- <p>Retrouvez votre collection, choisissez une saison et reprenez votre visionnage.</p>
- <button onclick="document.getElementById('player').scrollIntoView({behavior:'smooth'})">▶ REGARDER</button>
-</section>
-<h2>Les saisons</h2>
-<div class="seasons" id="seasons"></div>
-<section class="player" id="player">
- <h2 id="playerTitle">Saison 1</h2>
- <p id="playerDescription">Lecture de la vidéo disponible.</p>
- <iframe id="drivePlayer"
-  src="https://drive.google.com/file/d/1GPNIAOWEN5hUHORQLXKFEq24_PHSQBpR/preview"
-  allow="autoplay; fullscreen" allowfullscreen
-  title="Lecteur Google Drive"></iframe>
- <p class="note">Si la vidéo ne se lance pas, vérifiez que le fichier Google Drive est partagé avec les personnes autorisées à le regarder.</p>
-</section>
-</main>
-<footer>OFF CAMPUS · COLLECTION PERSONNELLE</footer>
-<script>
-const driveIds = {
-  1: "1GPNIAOWEN5hUHORQLXKFEq24_PHSQBpR",
-  2: "1RPEJc51arPHOSi6SjTQ94Rn3DUH6E3yK"
-  // Ajoutez les identifiants Drive des saisons 3 à 8 ici.
-};
-const seasons = document.getElementById("seasons");
-function selectSeason(i, card){
-  document.querySelectorAll(".season").forEach(el=>el.classList.remove("active"));
-  card.classList.add("active");
-  document.getElementById("playerTitle").textContent="Saison "+i;
-  document.getElementById("playerDescription").textContent="Lecture de la saison "+i;
-  document.getElementById("drivePlayer").src=`https://drive.google.com/file/d/${driveIds[i]}/preview`;
-  document.getElementById("player").scrollIntoView({behavior:"smooth"});
-}
-for(let i=1;i<=8;i++){
-  const available=Boolean(driveIds[i]);
-  const card=document.createElement("div");
-  card.className="season"+(i===1?" active":"");
-  card.innerHTML=`<h3>Saison ${i}</h3><small>${available?"▶ Disponible":"Bientôt disponible"}</small>`;
-  card.addEventListener("click",()=>{
-    if(!available){alert("La saison "+i+" n'a pas encore été ajoutée.");return;}
-    selectSeason(i,card);
-  });
-  seasons.appendChild(card);
-}
-</script>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">▶</span><span>OFF CAMPUS</span></div>
+    <div class="top-note">Espace de lecture</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">La série · Saison 1</div>
+        <h1>OFF<br>CAMPUS.</h1>
+        <p class="subtitle">Retrouve les épisodes de la saison et reprends ta lecture là où tu l'avais laissée.</p>
+      </div>
+      <div class="season-tag">SAISON 01&nbsp; · &nbsp;8 ÉPISODES</div>
+    </section>
+
+    <section class="player-card" aria-label="Lecteur vidéo">
+      <div class="player-head">
+        <div class="now-playing">
+          <small>Lecture en cours</small>
+          <h2 id="current-title">Épisode 1</h2>
+        </div>
+        <div class="status">● Lecteur intégré</div>
+      </div>
+      <div class="video-wrap">
+        <iframe id="video-player"
+          src="https://drive.google.com/file/d/16v2oLI7xpfRQo6JbtLIjsjNX2752w7hf/preview"
+          allow="autoplay; fullscreen" allowfullscreen
+          referrerpolicy="no-referrer"></iframe>
+      </div>
+      <div class="player-help">Si la lecture ne démarre pas, vérifie que le fichier Google Drive est partagé avec les personnes disposant du lien.</div>
+    </section>
+
+    <div class="section-head">
+      <h3>Les épisodes</h3>
+      <span class="count">8 épisodes au total</span>
+    </div>
+
+    <section class="episodes" id="episodes" aria-label="Liste des épisodes">
+      <button class="episode active" data-episode="1" data-id="16v2oLI7xpfRQo6JbtLIjsjNX2752w7hf">
+        <div class="episode-top"><span class="episode-number">ÉPISODE 01</span><span class="play-icon">▶</span></div>
+        <div class="episode-title">Épisode 1</div><div class="episode-state">Disponible · Lire</div>
+      </button>
+      <button class="episode" data-episode="2" data-id="1kMLzthndjzHYDtt9vwaKa6ae6CAJa6AZ">
+        <div class="episode-top"><span class="episode-number">ÉPISODE 02</span><span class="play-icon">▶</span></div>
+        <div class="episode-title">Épisode 2</div><div class="episode-state">Disponible · Lire</div>
+      </button>
+      <button class="episode" data-episode="3" data-id="11DYHBtDxvhwulsYCR7aisMasiFeexhes">
+        <div class="episode-top"><span class="episode-number">ÉPISODE 03</span><span class="play-icon">▶</span></div>
+        <div class="episode-title">Épisode 3</div><div class="episode-state">Disponible · Lire</div>
+      </button>
+      <button class="episode" disabled><div class="episode-top"><span class="episode-number">ÉPISODE 04</span><span class="play-icon">⌑</span></div><div class="episode-title">Épisode 4</div><div class="episode-state">Lien à ajouter</div></button>
+      <button class="episode" disabled><div class="episode-top"><span class="episode-number">ÉPISODE 05</span><span class="play-icon">⌑</span></div><div class="episode-title">Épisode 5</div><div class="episode-state">Lien à ajouter</div></button>
+      <button class="episode" disabled><div class="episode-top"><span class="episode-number">ÉPISODE 06</span><span class="play-icon">⌑</span></div><div class="episode-title">Épisode 6</div><div class="episode-state">Lien à ajouter</div></button>
+      <button class="episode" disabled><div class="episode-top"><span class="episode-number">ÉPISODE 07</span><span class="play-icon">⌑</span></div><div class="episode-title">Épisode 7</div><div class="episode-state">Lien à ajouter</div></button>
+      <button class="episode" disabled><div class="episode-top"><span class="episode-number">ÉPISODE 08</span><span class="play-icon">⌑</span></div><div class="episode-title">Épisode 8</div><div class="episode-state">Lien à ajouter</div></button>
+    </section>
+
+    <footer>OFF CAMPUS · Interface personnelle de lecture. Les vidéos sont hébergées sur Google Drive ; leur disponibilité dépend des paramètres de partage des fichiers.</footer>
+  </main>
+  <div class="toast" id="toast" role="status">Épisode chargé</div>
+
+  <script>
+    const player = document.getElementById('video-player');
+    const title = document.getElementById('current-title');
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    document.querySelectorAll('.episode:not(:disabled)').forEach(button => {
+      button.addEventListener('click', () => {
+        const episode = button.dataset.episode;
+        const id = button.dataset.id;
+        player.src = `https://drive.google.com/file/d/${id}/preview`;
+        title.textContent = `Épisode ${episode}`;
+        document.querySelectorAll('.episode').forEach(item => item.classList.remove('active'));
+        button.classList.add('active');
+        toast.textContent = `Épisode ${episode} sélectionné`;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+        document.querySelector('.player-card').scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+  </script>
 </body>
 </html>
